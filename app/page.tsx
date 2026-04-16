@@ -1,4 +1,4 @@
-import { getProjects } from '@/src/lib/supabase';
+import { getProjects, getCategories } from '@/src/lib/supabase';
 import Navbar from '@/src/components/Navbar';
 import Hero from '@/src/components/Hero';
 import FilterBar from '@/src/components/FilterBar';
@@ -14,11 +14,21 @@ interface PageProps {
 }
 
 export default async function Home({ searchParams }: PageProps) {
-  // Await searchParams in Next 15+ (in Next 14 it's recommended to await or extract cautiously)
   const resolvedParams = await searchParams;
   const categorySlug = typeof resolvedParams.category === 'string' ? resolvedParams.category : undefined;
+  
+  const categories = await getCategories();
+  
+  // Resolve category id for Supabase query
+  let categoryIdFilter: string | undefined = undefined;
+  if (categorySlug) {
+    const matchedCategory = categories.find(c => c.slug === categorySlug);
+    if (matchedCategory) {
+      categoryIdFilter = matchedCategory.id;
+    }
+  }
 
-  const projects = await getProjects(categorySlug);
+  const projects = await getProjects(categoryIdFilter);
 
   return (
     <>
@@ -36,7 +46,7 @@ export default async function Home({ searchParams }: PageProps) {
             </p>
           </div>
 
-          <FilterBar />
+          <FilterBar dbCategories={categories} />
 
           <div className="mt-8">
             <ProjectGrid projects={projects} />

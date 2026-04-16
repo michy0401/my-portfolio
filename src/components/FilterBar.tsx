@@ -9,15 +9,16 @@ function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const CATEGORIES = [
-  { name: 'All', slug: '' },
-  { name: 'Web Apps', slug: 'web-apps' },
-  { name: 'Mobile', slug: 'mobile' },
-  { name: 'Dashboards', slug: 'dashboards' },
-  { name: 'Landing Pages', slug: 'landing-pages' },
-];
+import { Category } from '../types';
 
-export default function FilterBar() {
+interface FilterBarProps {
+  dbCategories: Category[];
+}
+
+export default function FilterBar({ dbCategories }: FilterBarProps) {
+  const safeCategories = Array.isArray(dbCategories) ? dbCategories : [];
+  const CATEGORIES = [{ name: 'All', slug: '' }, ...safeCategories];
+
   const searchParams = useSearchParams();
   const router = useRouter();
   
@@ -32,8 +33,8 @@ export default function FilterBar() {
   };
 
   return (
-    <div className="flex justify-center mb-12">
-      <div className="glass-card flex p-1 rounded-2xl gap-1">
+    <div className="flex justify-center mb-12 px-2 sm:px-6 w-full">
+      <div className="glass-card flex flex-wrap justify-center p-1.5 rounded-2xl gap-1.5 sm:gap-2 shadow-sm border border-white/5">
         {CATEGORIES.map((category) => {
           const isActive = currentCategory === category.slug;
           return (
@@ -41,7 +42,7 @@ export default function FilterBar() {
               key={category.name}
               onClick={() => handleFilter(category.slug)}
               className={cn(
-                "relative px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300",
+                "relative px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium rounded-xl transition-all duration-300",
                 isActive ? "text-white" : "text-neutral-500 hover:text-neutral-300"
               )}
             >

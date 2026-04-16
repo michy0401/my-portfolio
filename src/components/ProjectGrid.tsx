@@ -18,13 +18,11 @@ export default function ProjectGrid({ projects }: ProjectGridProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto auto-rows-[minmax(0,1fr)]">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto items-stretch">
       <AnimatePresence mode="popLayout">
-        {projects.map((project) => {
-          // Priority 5 means it spans 2 columns on tablet/desktop to form a bento grid
-          const isBento = project.priority === 5;
-          return <ProjectCard key={project.id} project={project} isBento={isBento} />;
-        })}
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </AnimatePresence>
     </div>
   );

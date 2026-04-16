@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { Project } from '../types';
+import { Project, Category } from '../types';
 
 // Ensure environment variables are populated, fallback to empty strings if not to prevent crash
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co';
@@ -7,7 +7,23 @@ const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-ke
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
 
-export async function getProjects(categorySlug?: string) {
+export async function getCategories() {
+    const { data, error } = await supabase
+        .from('categories')
+        .select('*')
+        .order('name', { ascending: true });
+
+    if (error) {
+        console.error('Error fetching categories:', error);
+        return [];
+    }
+
+    return (data || []) as Category[];
+}
+
+
+
+export async function getProjects(categoryId?: string) {
     let query = supabase
         .from('projects')
         .select('*, categories(*)')
@@ -15,8 +31,8 @@ export async function getProjects(categorySlug?: string) {
         .order('priority', { ascending: false })
         .order('created_at', { ascending: false });
 
-    if (categorySlug) {
-        query = query.eq('categories.slug', categorySlug);
+    if (categoryId) {
+        query = query.eq('category_id', categoryId);
     }
 
     const { data, error } = await query;

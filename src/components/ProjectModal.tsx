@@ -37,7 +37,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-md"
+            className="absolute inset-0 bg-black/90 backdrop-blur-md"
           />
 
           <motion.div
@@ -74,7 +74,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-white/5 text-xs font-medium text-neutral-300">
                     <Calendar size={14} />
-                    <span>{project.duration}</span>
+                    <span>{project.development_time}</span>
                   </div>
                </div>
 
@@ -86,7 +86,13 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                  <p className="text-neutral-300 text-lg leading-relaxed mix-blend-plus-lighter">
                    {project.description}
                  </p>
-                 {/** You can add a deeper HTML content here if project provides rich text */}
+                 {project.nota_privacidad && (
+                   <div className="mt-6 border-l-2 border-emerald-500/50 pl-4">
+                     <p className="text-neutral-400 text-sm italic m-0">
+                       {project.nota_privacidad}
+                     </p>
+                   </div>
+                 )}
                </div>
 
                <div className="mt-auto pt-6 border-t border-white/10">

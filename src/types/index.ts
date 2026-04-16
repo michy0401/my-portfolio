@@ -6,6 +6,8 @@ export interface Project {
   image_url?: string;
   stack: string[];
   duration: string;
+  development_time?: string;
+  nota_privacidad?: string;
   categorySlug?: string;
   categories?: {
     slug: string;
