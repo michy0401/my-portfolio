@@ -16,7 +16,7 @@ export default function Contact() {
   const contactLinks = [
     {
       title: 'Email',
-      value: siteConfig.email,
+      value: 'Contáctame por correo',
       icon: Mail,
       href: `mailto:${siteConfig.email}`,
       color: 'hover:border-blue-500/50',
@@ -24,7 +24,7 @@ export default function Contact() {
     },
     {
       title: 'LinkedIn',
-      value: siteConfig.linkedinHandle,
+      value: 'Conecta conmigo',
       icon: LinkedinIcon,
       href: siteConfig.linkedinUrl,
       color: 'hover:border-sky-500/50',
@@ -32,7 +32,7 @@ export default function Contact() {
     },
     {
       title: 'WhatsApp',
-      value: siteConfig.phone,
+      value: 'Mensaje directo',
       icon: MessageSquare,
       href: siteConfig.whatsappUrl,
       color: 'hover:border-emerald-500/50',
